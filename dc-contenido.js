@@ -85,7 +85,11 @@
   /** El bloque al que pertenece un nodo: una diapositiva, una sección, el pie. */
   function bloqueDe(nodo) {
     var el = nodo.nodeType === 3 ? nodo.parentElement : nodo;
-    return el ? el.closest(".dcx-port, .dcx-cinta, section, header, footer, main") : null;
+    // .dcx-faqt es cada tema de Preguntas frecuentes. Los cuatro viven dentro
+    // de una sola <section>, asi que sin esto las veintinueve preguntas caian
+    // todas bajo el nombre del primer tema y no habia como encontrarlas.
+    return el ? el.closest(
+      ".dcx-port, .dcx-cinta, .dcx-faqt, section, header, footer, main") : null;
   }
 
   /**
@@ -176,8 +180,12 @@
    *
    * Principal es: todo título, toda imagen, y el primer párrafo que viene
    * después de cada título. Lo demás queda a un clic.
+   *
+   * SUMMARY está acá porque es el título de una pregunta frecuente. Sin eso
+   * la pregunta quedaba escondida detrás de la casilla de textos secundarios
+   * y su respuesta se veía: justo al revés de lo que uno espera.
    */
-  var TITULOS = { H1: 1, H2: 1, H3: 1, H4: 1 };
+  var TITULOS = { H1: 1, H2: 1, H3: 1, H4: 1, SUMMARY: 1 };
 
   /** Qué clase de texto es, para que el panel sepa cómo mostrarlo. */
   function etiquetaDe(el, valor) {
@@ -185,6 +193,7 @@
     if (t === "H1") return "Título principal";
     if (t === "H2") return "Título";
     if (t === "H3" || t === "H4" || t === "H5") return "Subtítulo";
+    if (t === "SUMMARY") return "Pregunta";
     if (t === "A" || t === "BUTTON") return "Botón";
     if (t === "LI") return "Ítem de lista";
     if (t === "SPAN" && valor.length < 40) return "Texto corto";
@@ -308,12 +317,20 @@
         if (!el || FUERA[el.tagName]) return;
         var esTitulo = !!TITULOS[el.tagName];
         var esBajada = !esTitulo && el.tagName === "P" && bajadaPendiente;
+        var tras = bajadaPendiente;
         if (esTitulo) bajadaPendiente = true;
         else if (esBajada) bajadaPendiente = false;
 
+        // Si el parrafo viene justo despues de un <summary>, es la respuesta
+        // de esa pregunta y conviene que lo diga.
+        var etiqueta = etiquetaDe(el, valor);
+        if (esBajada && tras && el.closest && el.closest("details")) {
+          etiqueta = "Respuesta";
+        }
+
         agregar(nodo, "texto", valor, {
           nodo: nodo,
-          etiqueta: etiquetaDe(el, valor),
+          etiqueta: etiqueta,
           principal: esTitulo || esBajada,
         });
         return;
