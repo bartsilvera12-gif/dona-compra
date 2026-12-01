@@ -113,41 +113,41 @@ const SI_NO = ["Sí", "No"];
 
 const PARRAFOS = [
   { n: 1, titulo: "Tu comercio", preguntas: [
-    { c:"PP10",  t:"si_no",  q:"¿Querés que guardemos tus respuestas en este teléfono?",
+    { c:"PP10",  t:"si_no",  q:"Querés que guardemos tus respuestas en este teléfono?",
       ayuda:"Así podés seguir después sin empezar de nuevo." },
-    { c:"PP11",  t:"texto",  q:"¿Cuál es tu rubro?" },
-    { c:"PP12",  t:"opcion", q:"¿Dónde vendés?", o:["Local", "A domicilio", "Internet", "Feria o puesto"] },
-    { c:"PP13",  t:"opcion", q:"¿Desde cuándo?", o:["Menos de 6 meses","De 6 meses a 1 año","De 1 a 3 años","Más de 3 años"] },
-    { c:"PP14",  t:"opcion", q:"¿Con cuántos proveedores trabajás?", o:["1","2 o 3","4 o más"] },
-    { c:"PP15",  t:"opcion", q:"¿Cuántas personas trabajan con vos?", o:["Solo yo","1 o 2","3 o más"] },
-    { c:"PP16",  t:"opcion", q:"¿Hacés publicidad?", o:["No","Redes sociales","Volantes o cartelería","Las dos cosas"] },
-    { c:"PP17",  t:"varias", q:"¿Qué querés mejorar primero?",
+    { c:"PP11",  t:"texto",  q:"Cuál es tu rubro?" },
+    { c:"PP12",  t:"opcion", q:"Dónde vendés?", o:["Local", "A domicilio", "Internet", "Feria o puesto"] },
+    { c:"PP13",  t:"opcion", q:"Desde cuándo?", o:["Menos de 6 meses","De 6 meses a 1 año","De 1 a 3 años","Más de 3 años"] },
+    { c:"PP14",  t:"opcion", q:"Con cuántos proveedores trabajás?", o:["1","2 o 3","4 o más"] },
+    { c:"PP15",  t:"opcion", q:"Cuántas personas trabajan con vos?", o:["Solo yo","1 o 2","3 o más"] },
+    { c:"PP16",  t:"opcion", q:"Hacés publicidad?", o:["No","Redes sociales","Volantes o cartelería","Las dos cosas"] },
+    { c:"PP17",  t:"varias", q:"Qué querés mejorar primero?",
       o:["Tener más stock","Vender más","Ordenar las cuentas","Conseguir mejores precios","Crecer con un local"] },
-    { c:"PP18",  t:"ruc",    q:"¿Tenés RUC?" },
-    { c:"PP19",  t:"opcion", q:"¿Cómo conociste Doña Compra?", libre:"Otro",
+    { c:"PP18",  t:"ruc",    q:"Tenés RUC?" },
+    { c:"PP19",  t:"opcion", q:"Cómo conociste Doña Compra?", libre:"Otro",
       o:["Un flyer","Publicidad en WhatsApp","Facebook","Instagram","La página web de Doña Compra",
          "Mi Proveedor","Un Padrino","Me contactó una persona de Doña Compra","Otro"] },
-    { c:"PP110", t:"si_no",  q:"¿Ya conocías nuestras páginas de Facebook o Instagram?" }
+    { c:"PP110", t:"si_no",  q:"Ya conocías nuestras páginas de Facebook o Instagram?" }
   ]},
   { n: 2, titulo: "Tu oferta", preguntas: [
-    { c:"PP21", t:"opcion", q:"¿Qué te interesa?",
+    { c:"PP21", t:"opcion", q:"Qué te interesa?",
       o:["Oferta A: solo los chequeos, para recibir Tu Mapa","Oferta B: comprar mercadería con un cupo"] },
-    { c:"PP22", t:"opcion", q:"¿Hasta qué nivel querés llegar?",
+    { c:"PP22", t:"opcion", q:"Hasta qué nivel querés llegar?",
       o:["Hierro","Cobre","Bronce","Plata","Oro","Amatista","Rubí","Diamante"] },
-    { c:"PP23", t:"opcion", q:"¿Con qué nivel querés entrar?", o:["Hierro","Cobre","Bronce","Plata"], oferta:"B",
+    { c:"PP23", t:"opcion", q:"Con qué nivel querés entrar?", o:["Hierro","Cobre","Bronce","Plata"], oferta:"B",
       ayuda:"Desde Oro no hay entrada directa." },
-    { c:"PP24", t:"si_no",  q:"¿Te recomendó un comerciante de la Red?", libre:"Su nombre y su WhatsApp" },
-    { c:"PP25", t:"si_no",  q:"¿Hiciste un chequeo de consejo en los últimos 3 meses?",
+    { c:"PP24", t:"si_no",  q:"Te recomendó un comerciante de la Red?", libre:"Su nombre y su WhatsApp" },
+    { c:"PP25", t:"si_no",  q:"Hiciste un chequeo de consejo en los últimos 3 meses?",
       libre:"Cuál y cuándo", oferta:"B" },
-    { c:"PP26", t:"opcion", q:"¿Seguimos o lo dejamos para después?",
+    { c:"PP26", t:"opcion", q:"Seguimos o lo dejamos para después?",
       o:["Sigo ahora","Mañana","Esta semana"] }
   ]},
   { n: 3, titulo: "Tu actividad comprobada", preguntas: [
-    { c:"PP31", t:"texto",  q:"¿Desde cuándo funciona tu comercio?" },
-    { c:"PP32", t:"opcion", q:"¿Con qué podés comprobarlo?", libre:"Otra",
+    { c:"PP31", t:"texto",  q:"Desde cuándo funciona tu comercio?" },
+    { c:"PP32", t:"opcion", q:"Con qué podés comprobarlo?", libre:"Otra",
       o:["Factura de compra","Boleta de venta","Patente municipal","Contrato de alquiler","Fotos del local","Otra"],
       ayuda:"El archivo lo mandás después, con el resumen." },
-    { c:"PP33", t:"texto",  q:"¿De qué fecha es ese comprobante?" }
+    { c:"PP33", t:"texto",  q:"De qué fecha es ese comprobante?" }
   ]},
   { n: 4, titulo: "Tres situaciones", preguntas: [
     { c:"PP41", t:"largo", q:"Situación 1" },
@@ -155,23 +155,23 @@ const PARRAFOS = [
     { c:"PP43", t:"largo", q:"Situación 3" }
   ], nota:"Las tres situaciones las sortea la oficina y te las manda antes de este paso." },
   { n: 5, titulo: "La Palabra Dada", preguntas: [
-    { c:"PP51", t:"si_no", q:"¿Querés jugar La Palabra Dada?" }
+    { c:"PP51", t:"si_no", q:"Querés jugar La Palabra Dada?" }
   ]},
   { n: 6, titulo: "Las reglas y los pagos", preguntas: [
-    { c:"PP61", t:"si_no",  q:"¿Aceptás las reglas de Doña Compra?", oferta:"B" },
-    { c:"PP62", t:"si_no",  q:"¿Comprás para revender?", oferta:"B" },
-    { c:"PP63", t:"si_no",  q:"¿Tenés pagos atrasados de más de 30 días?",
+    { c:"PP61", t:"si_no",  q:"Aceptás las reglas de Doña Compra?", oferta:"B" },
+    { c:"PP62", t:"si_no",  q:"Comprás para revender?", oferta:"B" },
+    { c:"PP63", t:"si_no",  q:"Tenés pagos atrasados de más de 30 días?",
       ayuda:"Decirlo no te deja afuera." },
-    { c:"PP64", t:"texto",  q:"¿Cuánto y con quién?", si:"PP63" },
-    { c:"PP65", t:"varias", q:"¿Qué te podría impedir pagar a tiempo?", libre:"Otro",
+    { c:"PP64", t:"texto",  q:"Cuánto y con quién?", si:"PP63" },
+    { c:"PP65", t:"varias", q:"Qué te podría impedir pagar a tiempo?", libre:"Otro",
       o:["Que no venda lo suficiente","Que me paguen tarde a mí","Un gasto imprevisto","Un problema de salud","Otro"] },
-    { c:"PP66", t:"varias", q:"Si eso pasa, ¿cuál sería tu plan B?", libre:"Otro",
+    { c:"PP66", t:"varias", q:"Si eso pasa, cuál sería tu plan B?", libre:"Otro",
       o:["Ahorros","Ayuda de la familia","Vender otra cosa","Pedir más plazo","Otro"] },
-    { c:"PP67", t:"opcion", q:"¿Seguimos o lo dejamos para después?",
+    { c:"PP67", t:"opcion", q:"Seguimos o lo dejamos para después?",
       o:["Sigo ahora","Mañana","Esta semana"] }
   ]},
   { n: 7, titulo: "Tus datos", preguntas: [
-    { c:"PP71", t:"opcion", q:"¿Nos autorizás a usar tus respuestas para evaluar tu solicitud?",
+    { c:"PP71", t:"opcion", q:"Nos autorizás a usar tus respuestas para evaluar tu solicitud?",
       o:["Acepto","No acepto"],
       ayuda:"Si no aceptás, borramos todo lo que respondiste y queda solo la fecha." },
     { c:"PP72", t:"texto", q:"Tu nombre y apellido" },
@@ -183,21 +183,21 @@ const PARRAFOS = [
     { c:"PP78", t:"texto", q:"Barrio y ciudad" }
   ]},
   { n: 8, titulo: "Las Condiciones y la Red", preguntas: [
-    { c:"PP81", t:"si_no", q:"¿Recibiste las Condiciones Generales?" },
-    { c:"PP82", t:"si_no", q:"¿Nos autorizás a guardar tus situaciones y tu Palabra Dada?" },
-    { c:"PP83", t:"si_no", q:"¿Querés figurar en la Red de negocios?", oferta:"B",
+    { c:"PP81", t:"si_no", q:"Recibiste las Condiciones Generales?" },
+    { c:"PP82", t:"si_no", q:"Nos autorizás a guardar tus situaciones y tu Palabra Dada?" },
+    { c:"PP83", t:"si_no", q:"Querés figurar en la Red de negocios?", oferta:"B",
       ayuda:"La Red son los comerciantes con nivel activo. Se ayudan, se recomiendan y lo que uno sabe del comercio de otro queda entre ellos. Participar es voluntario y ningún miembro responde de las deudas de otro." },
-    { c:"PP84", t:"si_no", q:"¿Querés recibir las novedades de la Red?" },
-    { c:"PP85", t:"si_no", q:"¿Le avisamos a tu Padrino que entraste?", si:"PP24" },
-    { c:"PP86", t:"opcion", q:"¿Por dónde te mandamos los mensajes y Tu Mapa?", o:["WhatsApp","Correo"] },
-    { c:"PP87", t:"largo", q:"¿Querés contarnos algo más?" }
+    { c:"PP84", t:"si_no", q:"Querés recibir las novedades de la Red?" },
+    { c:"PP85", t:"si_no", q:"Le avisamos a tu Padrino que entraste?", si:"PP24" },
+    { c:"PP86", t:"opcion", q:"Por dónde te mandamos los mensajes y Tu Mapa?", o:["WhatsApp","Correo"] },
+    { c:"PP87", t:"largo", q:"Querés contarnos algo más?" }
   ]},
   { n: 9, titulo: "El pago y la cita", preguntas: [
-    { c:"PP91", t:"opcion", q:"¿Cómo vas a pagar tu Chequeo Básico-Hierro?",
+    { c:"PP91", t:"opcion", q:"Cómo vas a pagar tu Chequeo Básico-Hierro?",
       o:["Transferencia","Alias","Mango","Tigo Money"] },
-    { c:"PP92", t:"opcion", q:"¿Ya lo pagaste?", o:["Ya pagué","Todavía no pagué"],
+    { c:"PP92", t:"opcion", q:"Ya lo pagaste?", o:["Ya pagué","Todavía no pagué"],
       ayuda:"El comprobante lo mandás después, con el resumen." },
-    { c:"PP93", t:"largo", q:"¿Qué días y horarios te quedan bien para la cita o la videollamada?" }
+    { c:"PP93", t:"largo", q:"Qué días y horarios te quedan bien para la cita o la videollamada?" }
   ]}
 ];
 
@@ -396,7 +396,7 @@ document.getElementById("btn-whatsapp").addEventListener("click", () => {
 });
 
 document.getElementById("btn-borrar").addEventListener("click", () => {
-  if (!confirm("¿Borrar todas tus respuestas de este teléfono?")) return;
+  if (!confirm("Borrar todas tus respuestas de este teléfono?")) return;
   respuestas = {};
   try { localStorage.removeItem(GUARDADO); } catch (e) { /* nada */ }
   dibujar();
