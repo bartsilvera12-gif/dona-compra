@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Borrador: no se indexa y no está enlazado desde el menú del sitio. -->
-<meta name="robots" content="noindex, nofollow">
-<title>Tu Punto de Partida · borrador</title>
+<!--
+  Los textos de las preguntas son provisorios hasta que lleguen los de la
+  versión vigente. Por eso la página se puede usar y compartir, pero todavía
+  no se indexa: que Google guarde palabras que van a cambiar es peor que no
+  aparecer unos días.
+-->
+<meta name="robots" content="noindex, follow">
+<title>Tu Punto de Partida | Doña Compra</title>
 <style>
   :root{
     --verde:#163923; --verde-claro:#2a5a3c; --dorado:#875F1A;
@@ -62,11 +67,10 @@
 
 <div class="envoltorio">
 
-  <div class="aviso">
-    <strong>Borrador.</strong> Las preguntas están completas en orden, tipo y condiciones, pero
-    el texto de cada una es provisorio: el definitivo se copia de la versión v24-11-2026, sin
-    cambiarlo. Esta página no está enlazada en el menú ni se indexa.
-  </div>
+  <p class="aviso">
+    Tomate el tiempo que quieras: cada respuesta queda guardada en este teléfono y podés
+    seguir más tarde. Nada nos llega hasta que mandes tu resumen.
+  </p>
 
   <div class="avance">
     <span id="contador">0 de 0 respondidas</span>
@@ -85,7 +89,8 @@
 </div>
 
 <footer>
-  Tus respuestas quedan guardadas en este teléfono hasta que mandes el resumen.
+  Tus respuestas quedan guardadas en este teléfono hasta que mandes el resumen.<br>
+  <a href="index.html#/punto-de-partida" style="color:#163923">Volver a Doña Compra</a>
 </footer>
 
 <script>
