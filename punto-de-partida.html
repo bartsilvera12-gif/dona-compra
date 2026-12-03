@@ -88,7 +88,7 @@ const persist=()=>{if(st.a.PP10==='No')return;try{localStorage.setItem(KEY,JSON.
 
 /* ── El expediente en el ERP ───────────────────────────────────────────
    Lo que ya viajó, para no mandar dos veces lo mismo. */
-let enviado={}, mandando=false;
+let enviado={}, mandando=false, sitOk=false;
 
 /* Abrir el expediente. Recién cuando PP10 dice que sí: sin ese permiso no
    guardamos nada, ni acá ni allá. */
@@ -115,6 +115,22 @@ async function empujar(){
   if(!st.tok){await abrir();if(!st.tok)return}
   mandando=true;
   try{
+    /* El sorteo primero. La oficina tiene que poder leer la respuesta al lado
+       de la pregunta que se hizo, y la pregunta la elegimos aca, no el ERP. */
+    if(!sitOk&&st.draw&&st.draw.length===3){
+      try{
+        const r=await fetch(ERP+'/api/pp/situaciones',{method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({token:st.tok,codigos:st.draw})});
+        const j=await r.json().catch(()=>({}));
+        if(j&&j.ok){
+          sitOk=true;
+          /* Si el expediente ya tenia su sorteo, manda el de el: es el que el
+             comerciante vio la primera vez. */
+          if(Array.isArray(j.situaciones)&&j.situaciones.length===3)st.draw=j.situaciones;
+        }
+      }catch(e){/* se reintenta en la proxima respuesta */}
+    }
     for(const c of Object.keys(st.a)){
       if(!/^PP\d{2,3}$/.test(c))continue;
       const v=Array.isArray(st.a[c])?st.a[c].join(', '):String(st.a[c]??'');
@@ -140,6 +156,9 @@ async function recuperar(){
     const j=await r.json();
     if(!j.ok)return;
     if(j.referencia)st.ref=j.referencia;
+    /* Desde otro telefono no hay nada guardado y el sorteo de arriba salio al
+       azar. El que vale es el del expediente. */
+    if(Array.isArray(j.situaciones)&&j.situaciones.length===3){st.draw=j.situaciones;sitOk=true}
     for(const [c,v] of Object.entries(j.respuestas||{})){
       if(st.a[c]===undefined)st.a[c]=v;
       enviado[c]=Array.isArray(st.a[c])?st.a[c].join(', '):String(st.a[c]);
