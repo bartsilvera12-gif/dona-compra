@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto de Partida · Doña Compra</title>
+<!--
+  Esta página no se indexa: es un formulario personal, y con ?t= en la
+  dirección muestra las respuestas de una persona. No hay nada acá que deba
+  aparecer en un buscador.
+-->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tu primer paso con Doña Compra: unas preguntas para conocer tu comercio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE : cálida y clara, Doña le habla al comerciante con « vos »
+   IDEA : una libreta de comercio, una pregunta por hoja, como en WhatsApp
+   PICTURE : la tarjeta de la pregunta, grande, con su código PP
+   COLOUR and TYPE : verde Doña #1B3B2B, ocre #E0A938, salvia #789E82, marfil #F7F5EE · Montserrat + Inter
+   LAYOUT : una sola columna, barra de avance arriba, botones grandes abajo */
+:root{color-scheme:light;--g:#1B3B2B;--o:#E0A938;--s:#789E82;--iv:#F7F5EE;--line:#dcd8c8;--ink:#1B3B2B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--iv);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.btn{font-family:Montserrat,Inter,sans-serif}
+header{background:var(--g);color:var(--iv);padding:14px max(5vw,16px) 12px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.01em}.brand b{color:var(--o)}
+.sub{font-size:14px;color:#cfe0d3;margin-top:2px}
+.bar{height:8px;background:#ffffff22;border-radius:8px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--o);width:0;transition:width .35s}
+.left{font-size:13px;color:#cfe0d3;margin-top:6px}
+main{max-width:640px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+.stage{font:700 13px Montserrat,sans-serif;color:var(--s);margin:4px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 2px 0 #00000008}
+.code{display:inline-block;background:var(--g);color:var(--iv);font:700 12px Montserrat,sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.time{float:right;font-size:13px;color:var(--s)}
+h2{font-size:clamp(22px,5.5vw,28px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.note{background:var(--iv);border-left:4px solid var(--o);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
+.sit{background:#fbf3df;border-radius:12px;padding:12px 14px;margin:8px 0 12px;font-size:16px}
+.opts{display:grid;gap:10px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff;cursor:pointer;font-size:16px;text-align:left;color:var(--ink);font-family:Inter,sans-serif}
+.opt.on{border-color:var(--g);background:#eef4ef;font-weight:600}
+.opt .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--iv);display:grid;place-items:center;font:700 13px Montserrat,sans-serif}
+.opt.on .n{background:var(--g);color:var(--iv)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.extra{margin-top:8px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom))}
+.nav div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{min-height:48px;border-radius:14px;border:2px solid var(--g);background:var(--g);color:var(--iv);font-weight:700;font-size:16px;padding:0 18px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--g)}.btn.pause{background:#fff;color:var(--s);border-color:var(--s)}
+.btn.grow{flex:1}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:#a3341c;font-size:14px;margin-top:8px;min-height:1em}
+.consent{max-height:260px;overflow:auto;font-size:15px;background:var(--iv);border-radius:12px;padding:12px}
+pre.sum{white-space:pre-wrap;background:var(--iv);border-radius:12px;padding:12px;font:14px/1.5 Inter,sans-serif;max-height:340px;overflow:auto}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#1f8f4e;border-color:#1f8f4e;margin-top:12px}
+.list li{margin-bottom:4px}
+.five{display:grid;gap:10px;margin:10px 0}.five div{background:var(--iv);border-radius:12px;padding:10px 12px;font-size:15px}.five b{font-family:Montserrat,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
+.small{font-size:13px;color:#4d6656}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Doña <b>Compra</b></div>
+  <div class="sub">Punto de Partida · Tus respuestas</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="left" id="left"></div>
+</header>
+<main id="app"></main>
+<nav class="nav" id="nav"><div id="navin"></div></nav>
+<script>
+{
+const VERSION='v24-11-2026';
+/* El ERP. Cuando el ERP se mude a su dominio propio, se cambia esta línea. */
+const ERP='https://donacompra.neura.com.py';
+const WA='595994876333', WA_TXT='0994 876 333';
+const KEY='dc_pp_'+VERSION;
+const SIT=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('YmJiKU03OCkzJylcdSd3bGtwa3YnbnlodWtsJ2h1e2x6J2tscyd9bHVqcHRwbHV7dikzJylbbHXKsHoneHxsJ3dobmh5J3x1J3dsa3BrdidoJ0t2yrhoJ0p2dHd5aCdsdSc6J2vKtGh6NSdMentoJ3RoyrhodWgzJ3x1J2pzcGx1e2wne2wnb2hqbCd8dSd3bGtwa3YnbnlodWtsJ3h8bCd6bCdzc2x9aHnKtGgnamh6cCd7dmtoJ3t8J2pocWg1J1h8yrAnb2hqyrB6MyeAJ3d2eSd4fMqwRilkMydiKU03OSkzJylTaCdqaHFoJ3V2J2hzamh1gWgpMycpTWhze2h1Jzwna8q0aHond2h5aCd7fCdtbGpvaCdzyrR0cHtsJ2tsJ3dobnYngCd7bHXKsHonenZzdidzaCd0cHtoaydrbHMndHZ1e3Y1J1h8yrAnb2hqyrB6J2x6e2gnemx0aHVoRilkMydiKU03OikzJylXc2h7aCdoa2xzaHV7aGtoKTMnKVtsdcqweidzaCd3c2h7aCd3aHloJ3dobmh5Jzg3J2vKtGh6J2h1e2x6J2tscyd9bHVqcHRwbHV7djUnSHMndHB6dHYne3BsdHd2Myd2e3l2J1d5dn1sbGt2eSd7bCd2bXlsamwndGx5amhrbHnKtGgnaCdpfGx1J3d5bGpwdjUnWHzKsCdvaGrKsHonanZ1J2x6aCd3c2h7aEYpZDMnYilNNzspMycpXHUnanNwbHV7bCd4fGwnd3l2dGx7bCkzJylcdSdqc3BsdXtsJ3h8bCd7bCdrbGlsJ3dzaHtoJ3tsJ2twamwneHxsJ3tsJ3dobmgnybInc2gnemx0aHVoJ3h8bCd9cGx1bCfJwjUnW3wnd3l2d3B2J3dobnYnfWx1amwndGjKuGh1aDUnWHzKsCdvaGrKsHpGKWQzJ2IpTTc8KTMnKV1oeXB2eid9bHVqcHRwbHV7dnopMycpW3lseid3aG52eid9bHVqbHUnc2gndHB6dGgnemx0aHVoMyeAJ3t8J3dzaHtoJ3V2J2hzamh1gWgnd2h5aCdzdnone3lsejUnSsq6dHYna2xqcGvKtHoneHzKsCdvaGpseUYpZGQzJ2JiKU03PSkzJylcdSdseXl2eSdoJ3t8J21ofXZ5KTMnKUx1J3t8J2poemgzJ3tsJ2toeidqfGx1e2gna2wneHxsJ3tsJ2twbHl2dSc5J2pocWh6J2tsJ3RseWpoa2x5yrRoJ3TKqHona2wnc3YneHxsJ2twamwnc2gnbWhqe3x5aDUnWHzKsCdvaGrKsHpGKWQzJ2IpTTc+KTMnKVRseWpoa2x5yrRoJ2toyrhoa2gpMycpSHMnc3Nsbmh5J2gne3wnanZ0bHlqcHYzJ31seid4fGwnd2h5e2wna2wnc2gndGx5amhrbHnKtGgneHxsJ3lse3B5aHp7bCdsenvKqCdraMq4aGtoNSdbfCdXeXZ9bGxrdnknbHp7yqgnamx5eWhrdidvaHp7aCd0aMq4aHVoNSdYfMqwJ29oasqwekYpZDMnYilNNz8pMycpXHVoJ3p8aWgna2wnd3lsanB2eikzJylbfCdXeXZ9bGxrdnkna2wnenBsdHd5bCd6fGlsJ3p8eid3eWxqcHZ6NSdWe3l2J1d5dn1sbGt2eTMneHxsJ3V2J2p2dXZqyrB6Myd2bXlsamwndMqoeidpaHloe3Y1J1h8yrAnb2hqyrB6RilkMydiKU03QCkzJylcdSd3eXZrfGp7did4fGwnbWhze2gpMycpT2hqbCdrdnonemx0aHVoeid4fGwne3wnd3l2a3xqe3Ynd3lwdWpwd2hzJ21oc3toJ2x1J3t8J1d5dn1sbGt2eTUnW3x6J2pzcGx1e2x6J3N2J3dwa2x1NSdYfMqwJ29oasqwekYpZDMnYilNODcpMycpSnZ0d3loeSd0yqh6J3doeWgne2x1bHkna2x6anxsdXt2KTMnKVx1J1d5dn1sbGt2eSd7bCd2bXlsamwnfHUna2x6anxsdXt2J3pwJ2p2dHd5yqh6J2xzJ2t2aXNsJ2tsJ3N2J3V2eXRoczUnVXYnbHp7yqh6J3psbnx5didrbCd9bHVrbHlzdid7dmt2J2gne3BsdHd2NSdYfMqwJ2tsanBryrR6MyeAJ2rKunR2RilkZDMnYmIpTTg4KTMnKVx1J2pzcGx1e2wnbXBscyd4fHBseWwnd2huaHkna2x6d3zKsHopMycpXHUnanNwbHV7bCdtcGxzJ3h8cGx5bCdzc2x9aHknOTc3Jzc3NydOeidrbCd0bHlqaGtsecq0aCeAJ3dobmh5e2wnybInc2gnemx0aHVoJ3h8bCd9cGx1bCfJwjUnVnt5dnona3Z6J2pzcGx1e2x6J4BoJ2x6e8qodSdoe3loemhrdnonanZ1J312ejUnWHzKsCdzbCdqdnV7bHp7yqh6RilkMydiKU04OSkzJylcdSd3eXZrfGp7didrbH18bHN7dikzJylcdSdqc3BsdXtsJ318bHN9bCdqdnUnfHUnd3l2a3xqe3YneHxsMyd6bG7KwXUnyrBzMydsenvKqCdtaHNzaGt2NSdVdid7cGx1bCdtaGp7fHloNSdYfMqwJ29oasqwekYpZDMnYilNODopMycpXHUnanNwbHV7bCdueWh1a2wnd3BrbCd5bGlocWgpMycpXHUnanNwbHV7bCdueWh1a2wne2wnd3BrbCd8dSdrbHpqfGx1e3YnbXxseXtsJ3doeWgnemxufHB5J2p2dHd5yqh1a3Z7bDUnV2x5a2x5yrRoeidqaHpwJ3t2a2gne3wnbmh1aHVqcGg1J1h8yrAnb2hqyrB6RilkMydiKU04OykzJylcdSdqc3BsdXtsJ3h8bCeAaCd1didqdnV7bHp7aCkzJylcdSdqc3BsdXtsJ3tsJ2tsaWwnd3Noe2gna2x6a2wnb2hqbCc7PCdryrRoeieAJ4BoJ3V2J2p2dXtsentoJ3t8eid0bHV6aHFsejUnWHzKsCdvaGrKsHpGKWQzJ2IpTTg8KTMnKUhpeWwnfHUnanZ0d2x7cGt2eSkzJylIaXlsJ3x1J2p2dGx5anB2J3V8bH12J215bHV7bCdocyd7fIB2J4AnfWx1a2wndMqoeidpaHloe3Y1J1h8yrAnb2hqyrB6J2x1J3Noeid6bHRodWh6J3pwbnxwbHV7bHpGKWRkMydiYilNOD0pMycpXHUnd3l2a3xqe3YneHxsJ3V2J3psJ31sdWtsKTMnKUp2dHd5aHp7bCd8dSd3eXZrfGp7didvaGpsJ3t5bHondGx6bHongCd1did6bCd9bHVrbDUnTHpoJ3dzaHtoJ2x6e8qoJ3doeWhraDUnWHzKsCdvaGrKsHpGKWQzJ2IpTTg+KTMnKVd2dWx5J3x1J3d5bGpwdikzJylbbCdzc2xuaCd8dSd3eXZrfGp7did1fGx9dieAJ3V2J2p2dXZqyrB6J2xzJ3d5bGpwdidrbHMndGx5amhrdjUnSsq6dHYnd3Z1yrB6J3t8J3d5bGpwdidrbCd9bHV7aEYpZDMnYilNOD8pMycpSHV7bHona2wnfHVoJ21wbHp7aCkzJylabCdoamx5amgnfHVoJ21sam9oJ2x1J3NoJ3h8bCd7fHonfWx1e2h6J3p8bHNsdSd6fGlweTUnSsq6dHYna2xqcGvKtHonanzKqHV7didqdnR3eWh5RilkMydiKU04QCkzJylMcyd6e3Zqcid1didqfGhreWgpMycpW2wna2h6J2p8bHV7aCdrbCd4fGwne3wnent2anIngGgndXYnanxoa3loJ2p2dSd7fHonfWx1e2h6J0EnbWhze2h1J3d5dmt8ant2ejUnWHzKsCdvaGrKsHpGKWRkMydiYilNOTcpMycpXHUnbmh6e3Ynd2x5enZ1aHMnfHlubHV7bCkzJylPdoAndWxqbHpwe8qoeid3c2h7aCd3aHloJ3x1J25oent2J3dseXp2dWhzJ3x5bmx1e2w1J1NoJ2pocWgna2xzJ2p2dGx5anB2J2x6e8qoJ215bHV7bCdoJ312ejUnWHzKsCdvaGrKsHpGKWQzJ2IpTTk4KTMnKVx1J3B0d3lsfXB6e3YpMycpW3wnanZ0bHlqcHYne3BsdWwneHxsJ2pseXloeSd8dWgnemx0aHVoJy98dWgnaH1secq0aDMnbHMnc3ZqaHMncHV8dWtoa3YzJ3x1J3d5dmlzbHRoJ21odHBzcGh5MDUnW2x1yrB6J3dobnZ6J3dsdWtwbHV7bHo1J1h8yrAnb2hqyrB6RilkMydiKU05OSkzJylcdWgna3BtbHlsdWpwaCdrbCdqaHFoKTMnKVx1J2x0d3NsaGt2J2tsJ2p2dW1waHWBaCd7cGx1bCd8dWgna3BtbHlsdWpwaCdrbCdqaHFoJ2tsJzw3Jzc3NydOejUnWHzKsCdvaGrKsHpGKWRkMydiYilNOTopMycpWnB1J21oant8eWgpMycpXHUndGiAdnlwentoJ3tsJ3ZteWxqbCd8dSd0bHF2eSd3eWxqcHYnenAnc3NsfcqoeidzaCd0bHlqaGtsecq0aCd6cHUnbWhqe3x5aDUnWHzKsCdzbCdqdnV7bHp7yqh6RilkMydiKU05OykzJylcdWgnd3l2dGx6aCd4fGwndXYnfWh6J2gnd3ZrbHknanx0d3NweSkzJylTbCd3eXZ0bHtwentsJ2gnfHUnV3l2fWxsa3Z5J3dobmh5c2wnbHMnfXBseXVsejUnTHMncXxsfWx6J2gnc2gndXZqb2wzJ3poacqweid4fGwndXYnfWh6J2gnd3ZrbHk1J1h8yrAnb2hqyrB6RilkMydiKU05PCkzJylKdnR3eWh5J2gndXZ0aXlsJ2tsJ3x1J2h0cG52KTMnKVx1J2h0cG52J2p2dGx5anBodXtsJ3tsJ3dwa2wneHxsJ2p2dHd5bHondGx5amhrbHnKtGgnaCd7fCd1dnRpeWwzJ3d2eXh8bCfKsHMndXYne3BsdWwnaGpqbHp2J2gnbHpsJ1d5dn1sbGt2eTUnW2wnd3l2dGx7bCdrbH12c31seXtsJ3NoJ3dzaHtoNSdYfMqwJ29oasqwekYpZGRk'),c=>(c.charCodeAt(0)+249)%256)));
+const FAM=['Vencimientos y pagos','Proveedores','Clientes','Stock y precios','Caja y organización','Palabra y honestidad'];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={a:{},i:0,draw:null,start:Date.now(),save:true,tok:null,ref:'PP-'+Math.random().toString(36).slice(2,7).toUpperCase()};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Date.now()-s.start<30*864e5)st=s}catch(e){}
+const persist=()=>{if(st.a.PP10==='No')return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}empujar()};
+
+/* ── El expediente en el ERP ───────────────────────────────────────────
+   Lo que ya viajó, para no mandar dos veces lo mismo. */
+let enviado={}, mandando=false;
+
+/* Abrir el expediente. Recién cuando PP10 dice que sí: sin ese permiso no
+   guardamos nada, ni acá ni allá. */
+async function abrir(){
+  if(st.tok||st.a.PP10!=='Sí')return;
+  try{
+    const r=await fetch(ERP+'/api/pp/iniciar',{method:'POST'});
+    const j=await r.json();
+    if(!j.ok)return;
+    st.tok=j.token;
+    if(j.referencia)st.ref=j.referencia;
+    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+    /* El link personal queda en la barra de direcciones: con eso, guardar la
+       página en favoritos o mandársela a uno mismo alcanza para volver. */
+    try{history.replaceState(null,'',location.pathname+'?t='+encodeURIComponent(st.tok))}catch(e){}
+  }catch(e){/* sin internet: se intenta de nuevo en la próxima respuesta */}
+}
+
+/* Mandar lo que cambió. Nunca frena la pantalla: si falla, queda pendiente y
+   se reintenta en la próxima. El teléfono sigue siendo la copia buena hasta
+   que el ERP confirme. */
+async function empujar(){
+  if(mandando)return;
+  if(!st.tok){await abrir();if(!st.tok)return}
+  mandando=true;
+  try{
+    for(const c of Object.keys(st.a)){
+      if(!/^PP\d{2,3}$/.test(c))continue;
+      const v=Array.isArray(st.a[c])?st.a[c].join(', '):String(st.a[c]??'');
+      if(v===''||enviado[c]===v)continue;
+      const r=await fetch(ERP+'/api/pp/respuesta',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({token:st.tok,codigo:c,valor:v})});
+      const j=await r.json().catch(()=>({}));
+      if(!j||!j.ok)break;
+      enviado[c]=v;
+    }
+  }catch(e){/* se reintenta solo */}
+  finally{mandando=false}
+}
+
+/* Volver con el link personal, desde este teléfono o desde otro. */
+async function recuperar(){
+  const t=new URLSearchParams(location.search).get('t');
+  if(!t)return;
+  st.tok=t;
+  try{
+    const r=await fetch(ERP+'/api/pp/estado?t='+encodeURIComponent(t));
+    const j=await r.json();
+    if(!j.ok)return;
+    if(j.referencia)st.ref=j.referencia;
+    for(const [c,v] of Object.entries(j.respuestas||{})){
+      if(st.a[c]===undefined)st.a[c]=v;
+      enviado[c]=Array.isArray(st.a[c])?st.a[c].join(', '):String(st.a[c]);
+    }
+    /* Arranca en la primera sin contestar, no en la primera de todas. */
+    const L=vis();const i=L.findIndex(q=>q.c&&q.c.startsWith('PP')&&(st.a[q.c]==null||st.a[q.c]===''));
+    st.i=i>0?i:st.i;
+  }catch(e){}
+}
+const wipe=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
+if(!st.draw){const f=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,3);st.draw=f.map(k=>SIT[k][Math.floor(Math.random()*SIT[k].length)][0])}
+const sitOf=c=>SIT.flat().find(x=>x[0]===c);
+const A=c=>st.a[c], isB=()=>A('PP21')==='B · Entrada en Tu Nivel', yes=c=>String(A(c)||'').startsWith('Sí');
+const LV={'Hierro':50000,'Cobre':200000,'Bronce':400000,'Plata':650000};
+const lvl=()=>isB()?(A('PP23')||'').split(' · ')[1]:null;
+const total=()=>isB()?(LV[lvl()]||50000):50000;
+const S1='Etapa 1 · Conocerte',S2='Etapa 2 · Tu negocio y tu palabra',S3='Etapa 3 · Tu acuerdo';
+/* t: single · multi · text · info · pause · consent · sit · end */
+const Q=[
+{c:'START',t:'start'},
+{c:'PP10',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Para que puedas parar y seguir otro día, guardamos tus respuestas en este teléfono. Aceptás?',o:['Sí','No'],n:'Si decís que no, podés responder igual, pero sin pausa : si cerrás la página, se pierde lo respondido.'},
+{c:'PP11',s:S1,p:'1 Tu comercio',tm:'30 s',t:'text',q:'Qué vendés? Contanos tu rubro.'},
+{c:'PP12',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Dónde vendés?',o:['Local o puesto','En mi casa, con stock','Solo por internet']},
+{c:'PP13',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Desde cuándo vendés?',o:['Todavía no empecé','Menos de 6 meses','De 6 meses a 2 años','Más de 2 años']},
+{c:'PP14',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Con cuántos Proveedores trabajás?',o:['1','2 o 3','Más de 3']},
+{c:'PP15',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Cuántas personas trabajan con vos?',o:['Solo yo','2 o 3','Más de 3']},
+{c:'PP16',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Hacés publicidad?',o:['Sí','No','A veces']},
+{c:'PP17',s:S1,p:'1 Tu comercio',tm:'15 s',t:'multi',q:'Qué querés mejorar primero? Podés elegir varias.',o:['Vender más','Mi rentabilidad','Mis cuentas','Mi stock','Mi publicidad','Mis competencias y las de mi equipo','Que mi negocio funcione sin mí']},
+{c:'PP18',s:S1,p:'1 Tu comercio',tm:'20 s',t:'single',q:'Tenés RUC?',o:[{v:'Sí',x:'N.º de RUC'},'No','En trámite'],n:'Sin RUC también podés empezar : si querés, Doña Compra te acompaña para sacarlo.'},
+{c:'PP19',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Cómo conociste Doña Compra?',o:['Un flyer','Publicidad en WhatsApp','Facebook','Instagram','La página web de Doña Compra','Mi Proveedor','Un Padrino','Me contactó una persona de Doña Compra',{v:'Otro',x:'Contanos cuál'}]},
+{c:'PP110',s:S1,p:'1 Tu comercio',tm:'10 s',t:'single',q:'Ya conocías nuestras páginas de Facebook o Instagram?',o:['Sí','No']},
+{c:'PP21',s:S1,p:'2 Tu oferta',tm:'10 s',t:'single',q:'Qué oferta elegís?',o:['A · Tu Chequeo solo','B · Entrada en Tu Nivel'],n:'<b>A · Tu Chequeo solo :</b> analizamos tu negocio con vos y te entregamos Tu Mapa. Empezás por tu Chequeo Hierro, a 50 000 Gs ; cada chequeo siguiente se abre cuando aprobaste el anterior, y se paga antes de empezarlo.<br><b>B · Entrada en Tu Nivel :</b> Doña Compra compra tu mercadería, vos la revendés, con un cupo según tu nivel.'},
+{c:'PP22',s:S1,p:'2 Tu oferta',tm:'10 s',t:'single',q:'Hasta qué nivel tenés el proyecto de llegar?',o:['Cobre · Ventas','Bronce · Compras','Plata · Solidez','Oro · Rentabilidad','Amatista · Organización','Rubí · Desarrollo','Diamante · Proyecto']},
+{c:'PP23',s:S1,p:'2 Tu oferta',tm:'20 s',t:'single',show:isB,q:'En qué nivel querés entrar?',o:['1 · Hierro','2 · Cobre','3 · Bronce','4 · Plata'],n:'<table><tr><th>Nivel</th><th class=r>Cupo</th><th class=r>Tu entrada</th></tr><tr><td>Hierro</td><td class=r>250 000 Gs</td><td class=r>50 000 Gs</td></tr><tr><td>Cobre</td><td class=r>500 000 Gs</td><td class=r>200 000 Gs</td></tr><tr><td>Bronce</td><td class=r>1 000 000 Gs</td><td class=r>400 000 Gs</td></tr><tr><td>Plata</td><td class=r>2 000 000 Gs</td><td class=r>650 000 Gs</td></tr></table>En Hierro, después pagás tu próximo chequeo de a poco, unos 15 000 Gs por pedido. Hasta Plata, podés entrar directo, pagando tus chequeos antes de la visita (el Chequeo Hierro incluido).'},
+{c:'PP24',s:S1,p:'2 Tu oferta',tm:'20 s',t:'single',q:'Te recomendó un Padrino de Doña Compra?',o:['No',{v:'Sí',x:'Nombre y WhatsApp de tu Padrino'}]},
+{c:'PP25',s:S1,p:'2 Tu oferta',tm:'20 s',t:'single',show:isB,q:'Hiciste un chequeo de consejo en los últimos 3 meses?',o:['No',{v:'Sí',x:'Cuál y cuándo'}],n:'Si es así, ese chequeo cuenta en tu entrada : no lo volvés a hacer ni a pagar.'},
+{c:'PP26',s:S1,p:'Etapa 1 lista',tm:'10 s',t:'pause',q:'Etapa 1 lista. Querés seguir ahora o hacer una pausa?'},
+{c:'PP31',s:S2,p:'3 Tu actividad comprobada',tm:'15 s',t:'text',q:'Desde qué fecha tenés tu actividad?',ph:'Ej. : marzo de 2024'},
+{c:'PP32',s:S2,p:'3 Tu actividad comprobada',tm:'15 s',t:'single',q:'Qué prueba con fecha de tu actividad nos vas a mandar?',o:['Factura de un Proveedor','Registro municipal o RUC','Publicación del comercio','Foto con fecha',{v:'Otra',x:'Cuál'}],n:'La mandás por WhatsApp justo después de tu resumen, en el formato que tengas : foto, escaneo, PDF, Word, Excel o Google Docs. También podés traerla a la oficina.'},
+{c:'PP33',s:S2,p:'3 Tu actividad comprobada',tm:'15 s',t:'text',q:'Qué fecha figura en tu prueba?',ph:'Ej. : 12/03/2024'},
+{c:'SITI',s:S2,p:'4 Tres situaciones',tm:'10 s',t:'info',q:'Tres situaciones de la vida de un comercio',n:'Decinos qué harías, con tus propias palabras, en español, en guaraní o mezclando. No hay respuesta correcta : queremos ver cómo razonás.'},
+{c:'PP41',s:S2,p:'4 Tres situaciones',tm:'1 min 30 s',t:'sit',k:0,q:'Situación 1 · qué harías?'},
+{c:'PP42',s:S2,p:'4 Tres situaciones',tm:'1 min 30 s',t:'sit',k:1,q:'Situación 2 · qué harías?'},
+{c:'PP43',s:S2,p:'4 Tres situaciones',tm:'1 min 30 s',t:'sit',k:2,q:'Situación 3 · qué harías?'},
+{c:'PP51',s:S2,p:'5 Palabra Dada · opcional',tm:'10 s',t:'single',q:'Querés jugar a la Palabra Dada?',o:['Sí, doy mi palabra','No, gracias'],n:'Palabra dada, palabra cumplida. Doña Compra elige un día, y vos te comprometés a mandarnos 10 000 Gs ese día, pase lo que pase. Te los devolvemos en 7 días como máximo. Si decís que no, no perdés nada.'},
+{c:'PP61',s:S2,p:'6 Tus compromisos y tu palabra',tm:'10 s',t:'single',show:isB,q:'Aceptás nuestras reglas? Pedís por el canal oficial, retirás con tu código y pagás en 30 días como máximo.',o:['Sí','No'],n:'Para subir de nivel, siempre hacen falta tu chequeo completo y la decisión de la Dirección.'},
+{c:'PP62',s:S2,p:'6 Tus compromisos y tu palabra',tm:'10 s',t:'single',show:isB,q:'Comprás para revender, y no para tu consumo?',o:['Sí','No']},
+{c:'PP63',s:S2,p:'6 Tus compromisos y tu palabra',tm:'10 s',t:'single',q:'Tenés hoy pagos atrasados de más de 30 días? (Proveedor, préstamo u otra cuenta)',o:['Sí','No'],n:'Respondé con sinceridad : decir la verdad siempre juega a tu favor.'},
+{c:'PP64',s:S2,p:'6 Tus compromisos y tu palabra',tm:'20 s',t:'text',show:()=>A('PP63')==='Sí',q:'Cuánto, más o menos, y con quién?'},
+{c:'PP65',s:S2,p:'6 Tus compromisos y tu palabra',tm:'15 s',t:'multi',q:'Qué podría impedirte pagar a los 30 días? Podés elegir varias.',o:['Mi salud','Mis hijos','Mi familia','Clientes que no vienen o no pagan','Un gasto imprevisto',{v:'Otro',x:'Cuál'}],n:'La fecha de pago no cambia por ninguna razón.'},
+{c:'PP66',s:S2,p:'6 Tus compromisos y tu palabra',tm:'15 s',t:'multi',q:'Si eso pasa, cómo pagás igual? Tu plan B, podés elegir varios.',o:['Transferencia desde mi celular','Un familiar paga por mí','Tengo una reserva','Vendo mi stock a precio de costo',{v:'Otro',x:'Cuál'}]},
+{c:'PP67',s:S2,p:'Etapa 2 lista',tm:'10 s',t:'pause',q:'Etapa 2 lista. Te queda la última etapa : tu acuerdo, tus datos y tu cita. Seguís ahora?'},
+{c:'PP71',s:S3,p:'7 Tu acuerdo y tus datos',tm:'1 min',t:'consent',q:'Aceptás?',o:['Acepto','No acepto']},
+{c:'PP72',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',q:'Tu nombre y apellido'},
+{c:'PP73',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',q:'Tu n.º de cédula',n:'La foto de tu cédula la mandás por WhatsApp, justo después de tu resumen.',im:'numeric'},
+{c:'PP74',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',q:'Tu WhatsApp',ph:'09xx xxx xxx',im:'tel'},
+{c:'PP75',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',opt:1,q:'Tu correo, si tenés',im:'email'},
+{c:'PP76',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',q:'El nombre de tu comercio'},
+{c:'PP77',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',q:'Calle y número, o una referencia'},
+{c:'PP78',s:S3,p:'7 Tu acuerdo y tus datos',tm:'20 s',t:'text',q:'Barrio y ciudad'},
+{c:'PP81',s:S3,p:'8 Autorizaciones',tm:'10 s',t:'single',q:'Recibiste nuestras Condiciones Generales?',o:['Sí','No'],n:'Son autorizaciones, no compromisos de compra. Si no las tenés, te las mandamos por WhatsApp.'},
+{c:'PP82',s:S3,p:'8 Autorizaciones',tm:'10 s',t:'single',q:'Guardamos en tu expediente tus situaciones y tu Palabra Dada?',o:['Sí','No']},
+{c:'PP83',s:S3,p:'8 Autorizaciones',tm:'10 s',t:'single',show:isB,q:'Si entrás en un nivel, tu comercio puede figurar en la Red de negocios Doña Compra?',o:['Sí','No']},
+{c:'PP84',s:S3,p:'8 Autorizaciones',tm:'10 s',t:'single',q:'Querés recibir por WhatsApp las novedades de la Red?',o:['Sí','No']},
+{c:'PP85',s:S3,p:'8 Autorizaciones',tm:'10 s',t:'single',show:()=>yes('PP24'),q:'Tu Padrino : le avisamos si entrás, y lo contactamos si te atrasás en un pago?',o:['Sí','No']},
+{c:'PP86',s:S3,p:'8 Autorizaciones',tm:'10 s',t:'single',q:'Cómo querés recibir tus mensajes y Tu Mapa?',o:['WhatsApp','Correo']},
+{c:'PP87',s:S3,p:'8 Autorizaciones',tm:'30 s',t:'text',opt:1,area:1,q:'Algo más que quieras contarnos?'},
+{c:'PP91',s:S3,p:'9 Tu pago',tm:'10 s',t:'single',q:'Cómo vas a pagar?',o:['Transferencia','Alias','Mango','Tigo Money'],n:'__TOTAL__'},
+{c:'PP92',s:S3,p:'9 Tu pago',tm:'10 s',t:'single',q:'Tu comprobante de pago',o:['Ya pagué : mando la foto del comprobante por WhatsApp','Todavía no pagué : lo mando apenas pague']},
+{c:'PP93',s:S3,p:'9 Tu pago',tm:'20 s',t:'text',q:'Qué días y horarios te quedan bien para tu cita o tu videollamada?'},
+{c:'END',t:'end'}];
+const vis=()=>Q.filter(q=>!q.show||q.show());
+const counted=()=>vis().filter(q=>!['start','end','info','pause'].includes(q.t));
+const val=(q)=>{const v=A(q.c);if(v==null)return'';return Array.isArray(v)?v.join(', '):v};
+const app=document.getElementById('app'),navin=document.getElementById('navin');
+function progress(){const c=counted(),d=c.filter(q=>A(q.c)!=null&&A(q.c)!=='').length;document.getElementById('bar').style.width=(c.length?d/c.length*100:0)+'%';document.getElementById('left').textContent=d+' de '+c.length+' respuestas · te faltan '+(c.length-d)}
+function optLabel(o){return typeof o==='string'?o:o.v}
+function render(){
+  const L=vis();if(st.i>=L.length)st.i=L.length-1;const q=L[st.i];progress();window.scrollTo(0,0);
+  let h='',nav='';
+  if(q.t==='start'){
+    h=`<div class=card><h2>Arrancamos?</h2><p>Ya conocés Doña Compra. Ahora, las preguntas : 3 etapas, unos 20 a 25 minutos en total. Podés hacer una pausa en cualquier momento : guardamos tu lugar 30 días, en este teléfono.</p><p>Al final, mandás tu resumen a Doña Compra por WhatsApp, con un solo toque.</p><details><summary><b>Ver de nuevo : Doña Compra en 5 puntos</b></summary><div class=five>
+<div><b>1 Cuánto puedo comprar?</b><br>Cada nivel te abre un cupo de compra. Arrancás en Hierro con 250 000 Gs y podés llegar a 10 millones Gs en Diamante.</div>
+<div><b>2 Cuánto me cuesta?</b><br>Un pedido en Hierro : 100 000 Gs de tu Proveedor + recargo 18 000 Gs + servicios 7 000 Gs = 125 000 Gs, a pagar en 30 días. Tu chequeo, aparte y opcional : unos 15 000 Gs por pedido.</div>
+<div><b>3 Cuándo y cómo pago?</b><br>Retirás tu mercadería con tu código de recepción y pagás como máximo a los 30 días : transferencia, alias, Mango o Tigo Money.</div>
+<div><b>4 Cómo crezco?</b><br>Pedido a pedido : usás tu cupo, completás tu chequeo, tu Asesor te visita y la Dirección decide tu subida. Si tu comercio ya es sólido, entrás directo hasta Plata.</div>
+<div><b>5 Tu negocio, visto con ojos expertos</b><br>Con tu Chequeo Doña Compra recibís Tu Mapa : dónde estás hoy, tus caminos para crecer y un seguimiento.</div></div><p class=small>Doña Compra compra tu mercadería, vos la revendés. Recargos, tarifas y precios según las Condiciones Generales vigentes.</p></details></div>`;
+    nav=`<button class="btn grow" id=go>${Object.keys(st.a).length?'Seguir donde quedé':'Empezar ahora'}</button>`;
+  } else if(q.t==='end'){
+    const s=summary(),url='https://wa.me/'+WA+'?text='+encodeURIComponent(s);
+    h=`<div class=card><span class=code>10 Tu resumen</span><h2>Gracias. Tu Punto de Partida está completo.</h2><p>Mandá tu resumen a Doña Compra : así queda en nuestra conversación y en tu expediente.</p><a class="btn wa" href="${esc(url)}" target=_blank rel=noopener>Enviar a Doña Compra por WhatsApp</a><p class=small>WhatsApp de Doña Compra : ${WA_TXT}. Si no se abre, tocá Copiar y pegalo en el chat.</p><button class="btn ghost" id=cp style="width:100%">Copiar mi resumen</button><div class=err id=cpm></div>
+<div class=note><b>Justo después, mandá en el mismo chat :</b><ul class=list><li>la foto de tu cédula (PP73)</li><li>tu prueba de actividad con fecha (PP32)</li><li>la foto de tu comprobante de pago (PP92)</li></ul>${isB()&&lvl()!=='Hierro'?'Tu Asesor de Doña Compra te escribe para fijar tu cita.':'Analizamos tu Chequeo Hierro a distancia, con una videollamada de 2 minutos. Si hace falta, pasamos por tu comercio.'}</div>
+<h3>Tus respuestas</h3><pre class=sum>${esc(s)}</pre><p>Si algo no está bien, tocá Volver y corregilo antes de mandar. Tu palabra es lo que más cuenta.</p></div>`;
+    nav=`<button class="btn ghost" id=bk>Volver</button><button class="btn pause grow" id=rs>Empezar de nuevo</button>`;
+  } else {
+    let body='';
+    if(q.t==='single'||q.t==='multi'||q.t==='pause'||q.t==='consent'){
+      const o=q.t==='pause'?['Sigo ahora','Pausa hasta mañana','Pausa esta semana']:q.o;
+      const cur=A(q.c);
+      body=`<div class=opts>`+o.map((x,j)=>{const v=optLabel(x);const on=q.t==='multi'?(cur||[]).some(c=>c.split(' : ')[0]===v):String(cur||'').split(' : ')[0]===v;const ex=typeof x==='object'&&x.x;const exv=on&&ex?(q.t==='multi'?(cur.find(c=>c.split(' : ')[0]===v)||'').split(' : ')[1]:String(cur).split(' : ')[1])||'':'';
+        return `<button type=button class="opt${on?' on':''}" data-v="${esc(v)}"><span class=n>${q.t==='multi'?(on?'✓':j+1):j+1}</span><span>${esc(v)}</span></button>`+(ex&&on?`<input type=text class=extra data-x="${esc(v)}" placeholder="${esc(ex)}" value="${esc(exv)}">`:'')}).join('')+`</div>`;
+    } else if(q.t==='text'){
+      body=q.area?`<textarea id=tx placeholder="${esc(q.ph||'Tu respuesta')}">${esc(A(q.c)||'')}</textarea>`:`<input type=text id=tx inputmode="${q.im||'text'}" placeholder="${esc(q.ph||'Tu respuesta')}" value="${esc(A(q.c)||'')}">`;
+    } else if(q.t==='sit'){
+      const s=sitOf(st.draw[q.k]);
+      body=`<div class=sit><b>${esc(s[1])}</b><br>${esc(s[2])}</div><textarea id=tx placeholder="Escribí lo que harías, con tus palabras">${esc(A(q.c)||'')}</textarea>`;
+    }
+    let pre='';
+    if(q.t==='consent')pre=`<p>Ya casi está. Necesitamos tu acuerdo para guardar tus respuestas y tus datos. Leelo con calma :</p><div class=consent>Autorizo a Doña Compra a guardar y tratar mis respuestas y mis datos de este Punto de Partida ; a verificar la información de mis chequeos (existencia y actividad de mi comercio, lugar, fotos, pruebas, precios, mercaderías, stock, ventas, caja, deudas y cargas, Proveedores y personal) ; a analizarla en su oficina para elaborar Tu Mapa Doña Compra ; y a tratar mis datos para la gestión de mis chequeos, de mi nivel, de mis pedidos, del riesgo de crédito y de la relación comercial, conforme al artículo 14 de las Condiciones Generales de Servicio y de Venta y a las Leyes 1682/2001, 6534/2020 y 7593/2025.<br><br>Sé que algunas acciones piden además mi autorización aparte, en el momento en que hacen falta : la consulta a un Proveedor, una visita sin aviso, un cliente misterioso y la publicación de mis fotos. Sé que puedo pedir ver, corregir o borrar mis datos por los canales oficiales de Doña Compra. Declaro que mis respuestas son exactas.</div>`;
+    const note=q.n==='__TOTAL__'?`Tu total : <b>${fmt(total())} Gs</b>, ${isB()?'para tu entrada en '+esc(lvl()||'Hierro'):'tu Chequeo Hierro'}. Pagá antes de tu cita : te confirmamos el día.${isB()&&yes('PP25')?' Tu chequeo de consejo reciente cuenta : la oficina te confirma el total.':''}`:q.n;
+    h=`<div class=stage>${esc(q.s)} · ${esc(q.p)}</div><div class=card>${q.c.startsWith('PP')?`<span class=code>${q.c}</span>`:''}<span class=time>≈ ${q.tm}</span><h2>${esc(q.q)}</h2>${pre}${note&&q.t!=='consent'?`<div class=note>${note}</div>`:''}${body}${q.opt?'<p class=small>Opcional : podés seguir sin responder.</p>':''}<div class=err id=err></div></div>`;
+    nav=`<button class="btn ghost" id=bk>Volver</button>${st.a.PP10!=='No'?'<button class="btn pause" id=pz>PAUSA</button>':''}<button class="btn grow" id=nx>Seguir</button>`;
+  }
+  app.innerHTML=h;navin.innerHTML=nav;bind(q);
+}
+function read(q){
+  if(q.t==='text'||q.t==='sit'){const v=document.getElementById('tx').value.trim();return v}
+  return A(q.c);
+}
+function bind(q){
+  const $=id=>document.getElementById(id);
+  $('go')&&($('go').onclick=()=>{st.i=1;persist();render()});
+  $('bk')&&($('bk').onclick=()=>{store(q,true);if(st.i>0)st.i--;persist();render()});
+  $('pz')&&($('pz').onclick=()=>{store(q,true);persist();pauseScreen()});
+  $('rs')&&($('rs').onclick=()=>{wipe();location.reload()});
+  $('cp')&&($('cp').onclick=()=>{navigator.clipboard.writeText(summary()).then(()=>$('cpm').textContent='Resumen copiado. Pegalo en el chat de Doña Compra.',()=>$('cpm').textContent='No se pudo copiar : seleccioná el texto de abajo y copialo.')});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+    if(q.t==='multi'){let cur=(A(q.c)||[]).slice();const k=cur.findIndex(c=>c.split(' : ')[0]===v);k>=0?cur.splice(k,1):cur.push(v);st.a[q.c]=cur}
+    else st.a[q.c]=v;
+    if(q.c==='PP10'&&v==='No')wipe();
+    persist();render()});
+  app.querySelectorAll('.extra').forEach(inp=>inp.oninput=()=>{const v=inp.dataset.x,x=inp.value.trim();
+    if(q.t==='multi'){st.a[q.c]=(A(q.c)||[]).map(c=>c.split(' : ')[0]===v?(x?v+' : '+x:v):c)}else st.a[q.c]=x?v+' : '+x:v;persist()});
+  $('nx')&&($('nx').onclick=()=>next(q));
+}
+function store(q,soft){if(q.t==='text'||q.t==='sit'){const v=read(q);if(v)st.a[q.c]=v;else if(!soft)delete st.a[q.c]}}
+function next(q){
+  store(q);const v=A(q.c),e=document.getElementById('err');
+  const empty=v==null||v===''||(Array.isArray(v)&&!v.length);
+  if(q.t!=='info'&&!q.opt&&empty){e.textContent=q.t==='multi'?'Elegí al menos una opción.':q.t==='text'||q.t==='sit'?'Escribí tu respuesta para seguir.':'Elegí una opción para seguir.';return}
+  if(q.c==='PP71'&&v==='No acepto'){wipe();app.innerHTML=`<div class=card><h2>Entendido.</h2><p>Sin tu acuerdo no podemos seguir : borramos tus respuestas de este teléfono. Podés volver cuando quieras.</p></div>`;navin.innerHTML='';return}
+  if(q.t==='pause'&&v!=='Sigo ahora'){st.i++;persist();pauseScreen();return}
+  st.i++;persist();recuperar().then(render, render);
+}
+function pauseScreen(){progress();const c=counted(),d=c.filter(q=>A(q.c)!=null).length;
+  const link=st.tok?location.origin+location.pathname+'?t='+encodeURIComponent(st.tok):null;
+  app.innerHTML=`<div class=card><h2>Guardamos todo.</h2><p>Llevás ${d} de ${c.length} respuestas. Guardamos tus respuestas 30 días.</p>`+
+    (link?`<div class=note><b>Tu link para seguir</b><br>Guardalo o mandátelo por WhatsApp : con él volvés donde quedaste, desde este teléfono o desde cualquier otro.<br><br><input type=text id=lk value="${esc(link)}" readonly style="font-size:13px"><button class="btn ghost" id=cl style="width:100%;margin-top:8px">Copiar mi link</button><div class=err id=clm></div></div>`
+         :'<p>Volvé cuando quieras con este mismo link, en este mismo teléfono.</p>')+
+    `</div>`;
+  navin.innerHTML=`<button class="btn grow" id=sg>SEGUIR</button>`;document.getElementById('sg').onclick=render;
+  const cl=document.getElementById('cl');
+  if(cl)cl.onclick=()=>{const i=document.getElementById('lk');i.select();
+    navigator.clipboard.writeText(i.value).then(
+      ()=>document.getElementById('clm').textContent='Link copiado.',
+      ()=>document.getElementById('clm').textContent='Copialo a mano desde el recuadro.')}}
+function summary(){
+  const d=new Date(),f=d.toLocaleDateString('es-PY');
+  const head=['*PUNTO DE PARTIDA · Doña Compra*',`${A('PP72')||''} · ${A('PP76')||''} · ${f}`,
+    isB()?`*Oferta B · Nivel ${lvl()} · total ${fmt(total())} Gs*`:`*Oferta A · Chequeo Hierro · total ${fmt(total())} Gs*`,`Ref. ${st.ref} · ${VERSION}`,''];
+  const lines=[];let sec='';
+  for(const q of vis()){if(!q.c.startsWith('PP')||q.t==='pause')continue;
+    if(q.p!==sec){sec=q.p;lines.push('','_'+sec+'_')}
+    let v=val(q);if(q.t==='sit')v=st.draw[q.k]+' · '+v;
+    if(q.c==='PP71')v=v?(v+' (texto '+VERSION+')'):'';
+    lines.push(q.c+' : '+(v||'—'));}
+  lines.push('','Ahora te mando : foto de mi cédula (PP73) · mi prueba con fecha (PP32) · mi comprobante (PP92).');
+  return head.join('\n')+lines.join('\n').replace(/^\n/,'');
+}
+render();
+}
+</script>
+</body>
+</html>
