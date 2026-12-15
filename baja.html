@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Doña Compra</title>
+<!-- Que ningún buscador lo guarde como si fuera el sitio. El 503 ya lo dice,
+     pero esto lo dice también para los que leen la página y no el código. -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#163923" />
+<!--
+  Esta página reemplaza al sitio entero mientras esté dada de baja. La sirve
+  .htaccess, con código 503, para cualquier dirección.
+
+  No carga ni una imagen, ni una fuente, ni un archivo aparte: todo está acá
+  adentro. Es a propósito. Cualquier cosa que pidiera por separado recibiría
+  el mismo 503 y no llegaría, y la página se vería rota justo el día en que
+  importa que se vea bien.
+
+  Para volver a levantar el sitio alcanza con sacar de .htaccess el bloque
+  que empieza en «Sitio dado de baja». No hace falta tocar nada más: el sitio
+  sigue entero en su lugar.
+-->
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 18px;
+    background: #FDF2E3;
+    color: #2F4237;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 34rem; text-align: center; }
+  .marca {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #875F1A;
+    margin: 0;
+  }
+  .nombre {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #163923;
+    margin: 14px 0 0;
+  }
+  .regla {
+    width: 54px;
+    height: 2px;
+    margin: 26px auto;
+    background: #DE9B2B;
+    border: 0;
+  }
+  .aviso {
+    font-size: clamp(17px, 2.4vw, 20px);
+    line-height: 1.55;
+    color: #2F4237;
+    margin: 0;
+  }
+  .pie {
+    margin: 30px 0 0;
+    font-size: 14px;
+    color: #4F5C54;
+  }
+</style>
+</head>
+<body>
+  <main>
+    <p class="marca">Gran Asunción, Paraguay</p>
+    <h1 class="nombre">Doña Compra</h1>
+    <hr class="regla" />
+    <p class="aviso">Este sitio está dado de baja.</p>
+    <p class="pie">Gracias a quienes nos acompañaron.</p>
+  </main>
+</body>
+</html>

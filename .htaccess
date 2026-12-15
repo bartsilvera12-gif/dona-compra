@@ -15,6 +15,26 @@ RedirectMatch 404 \.dc\.html$
 RedirectMatch 404 ^/(vercel\.json|package(-lock)?\.json|README\.md)$
 RedirectMatch 404 /\.(git|claude|env)
 
+# --- Sitio dado de baja ---------------------------------------------------
+# Todo lo que se pida devuelve baja.html con codigo 503. El sitio sigue
+# entero en su lugar: para volver a levantarlo, se saca este bloque y se
+# devuelve el ErrorDocument 404 de mas abajo a /index.html.
+#
+# El panel queda afuera a proposito: es privado, pide contrasena, y dejarlo
+# atras del aviso significaria quedarse sin forma de entrar a cambiar nada.
+#
+# 503 y no 410: el 503 dice «ahora no esta disponible» y el buscador vuelve
+# a mirar mas adelante. El 410 dice «no existe mas» y lo saca de sus
+# resultados, que no se deshace rapido. Si la baja es definitiva, se cambia
+# el 503 por 410 en las dos lineas de abajo.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} !^/baja\.html$
+  RewriteCond %{REQUEST_URI} !^/admin(/|$)
+  RewriteRule ^ - [L,R=503]
+</IfModule>
+ErrorDocument 503 /baja.html
+
 # --- Un solo dominio ------------------------------------------------------
 # www y sin www devolvian los dos la misma pagina con codigo 200. Para un
 # buscador eso son dos sitios con el mismo contenido, y reparte entre los dos
@@ -73,4 +93,4 @@ AddDefaultCharset UTF-8
 # --- Errores --------------------------------------------------------------
 # El sitio es una sola pagina con ruteo por hash: cualquier direccion que no
 # sea un archivo la atiende index.html.
-ErrorDocument 404 /index.html
+ErrorDocument 404 /baja.html
